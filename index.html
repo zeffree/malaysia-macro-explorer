@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Malaysia Macro Explorer · DOSM Open Data</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Malaysia Macro Explorer</span>
+    </div>
+    <h1>How do <em>inflation</em>, <em>jobs</em>, <em>growth</em> &amp; <em>people</em> move together?</h1>
+    <p class="sub">An interactive correlation lens over four open datasets from the
+      <a href="https://open.dosm.gov.my/data-catalogue" target="_blank" rel="noopener">Department of Statistics Malaysia</a>.
+      Pick any two indicators below and explore how Malaysia's economy breathes.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <button id="themeToggle" title="Toggle theme">🌗</button>
+</header>
+
+<main>
+
+  <!-- =================== SECTION 1: DUAL-AXIS EXPLORER =================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>1 · Time-series explorer</h2>
+      <p>Compare any two indicators on a shared timeline. Drag to pan, scroll to zoom, double-click to reset.</p>
+    </div>
+
+    <div class="controls">
+      <label>Left axis
+        <select id="leftSeries"></select>
+      </label>
+      <label>Right axis
+        <select id="rightSeries"></select>
+      </label>
+      <label>From
+        <input type="month" id="dateFrom" />
+      </label>
+      <label>To
+        <input type="month" id="dateTo" />
+      </label>
+      <button id="resetZoom" class="ghost">Reset zoom</button>
+    </div>
+
+    <div class="chart-wrap"><canvas id="dualChart"></canvas></div>
+    <div id="dualMeta" class="meta-line"></div>
+  </section>
+
+  <!-- =================== SECTION 2: SCATTER + CORRELATION =================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>2 · Scatter &amp; correlation</h2>
+      <p>The same two series, plotted against each other. The Pearson coefficient (r) and best-fit line update live.</p>
+    </div>
+    <div class="grid-2">
+      <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+      <div id="corrPanel" class="corr-panel"></div>
+    </div>
+  </section>
+
+  <!-- =================== SECTION 3: CORRELATION MATRIX =================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>3 · Correlation matrix</h2>
+      <p>Pearson r across every pair of indicators after aligning on a common monthly timeline.
+         Hover any cell for details; click to load that pair into the explorer above.</p>
+    </div>
+    <div id="matrix" class="matrix"></div>
+    <div class="legend">
+      <span>−1</span>
+      <div class="legend-bar"></div>
+      <span>+1</span>
+    </div>
+  </section>
+
+  <!-- =================== SECTION 4: CPI BREAKDOWN =================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>4 · What's driving inflation?</h2>
+      <p>Monthly CPI by COICOP division. Toggle divisions on/off in the legend.</p>
+    </div>
+    <div class="chart-wrap tall"><canvas id="cpiBreakdown"></canvas></div>
+  </section>
+
+  <!-- =================== SECTION 5: GDP SECTORS =================== -->
+  <section class="card">
+    <div class="card-head">
+      <h2>5 · GDP growth by sector</h2>
+      <p>Year-on-year quarterly growth of real GDP, by economic sector.</p>
+    </div>
+    <div class="chart-wrap tall"><canvas id="gdpChart"></canvas></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Data: <a href="https://open.dosm.gov.my/data-catalogue" target="_blank" rel="noopener">open.dosm.gov.my</a>
+  · Licensed CC BY 4.0 · Generated <span id="genAt"></span></p>
+  <p class="thin">Built as a static site — all computation happens in your browser.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
